@@ -4,7 +4,8 @@
   "description": "",
   "main": "src/main.mjs",
   "scripts": {
-    "test": "http-server -o"
+    "test": "node --test",
+    "preview": "http-server -o"
   },
   "author": "Jakob Kruse <kruse@kruse-net.dk>",
   "license": "ISC",
