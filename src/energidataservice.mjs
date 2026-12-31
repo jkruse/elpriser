@@ -1,7 +1,14 @@
-export default async function getData(date, area) {
+// Dynamic timestamps are resolved by the service in Danish time; the end point is excluded
+const tomorrow = { start: 'StartOfDay', startOffset: 'P1D', end: 'StartOfDay', endOffset: 'P2D' };
+
+function singleDay(date) {
+    return { start: date, end: new Date(Date.parse(date) + 24*60*60*1000).toISOString().substring(0, 10) };
+}
+
+// Without a date, tomorrow's prices are fetched
+export default async function getData(area, date) {
     const params = new URLSearchParams({
-        start: date,
-        end: new Date(Date.parse(date) + 24*60*60*1000).toISOString().substring(0, 10),
+        ...(date ? singleDay(date) : tomorrow),
         columns: 'TimeDK,DayAheadPriceDKK',
         filter: JSON.stringify({ PriceArea: area }),
         sort: 'TimeDK'

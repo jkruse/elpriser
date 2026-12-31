@@ -21,7 +21,7 @@ This is a Telegram bot that provides Danish electricity price charts for two reg
 - `src/chart.mjs` - Chart rendering with Chart.js and canvas
 
 **Data flow:**
-1. Main script runs daily at 12:45 via cron
+1. Main script runs daily at 13:00 Danish time via cron
 2. Fetches tomorrow's electricity prices for specified area (DK1/DK2)
 3. Generates PNG chart with color-coded pricing (green <1 DKK, yellow 1-2 DKK, red >2 DKK)
 4. Sends chart to Telegram channel with Danish date formatting
@@ -71,14 +71,14 @@ The project uses Node.js v22.19.0 (specified in `.node-version`)
 - Danish locale for date formatting
 
 **Error handling:**
-- Retries every 3 minutes if no price data available (common before 12:42 CET)
+- Retries every 5 minutes if no price data is available, as the service's polling guidance suggests
 - Graceful API error handling with console logging
 
 **Docker considerations:**
 - Alpine Linux base with required system packages for canvas
 - Installs build dependencies temporarily during npm install
-- Runs as cron daemon with job at 12:45 daily
-- Timezone handling via tzdata package
+- Runs as cron daemon with job at 13:00 daily
+- Timezone set to Europe/Copenhagen (`TZ`, using the tzdata package)
 
 ## Local Testing
 

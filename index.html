@@ -28,7 +28,7 @@
       });
 
       async function draw() {
-        const data = await getData(dateSelector.value, 'DK2');
+        const data = await getData('DK2', dateSelector.value);
         if (data) {
           drawChart(canvas, dateSelector.value, 'DK2', data);
         }
