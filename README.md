@@ -10,7 +10,7 @@ Telegram credentials. To open the browser chart preview, run `npm run preview`.
 
 ## Docker image
 
-The image is published to `ghcr.io/jkruse/elpriser` on every push to `main` and
-every version tag. Tagging `v1.2.3` publishes `1.2.3`, `1.2`, `1` and `latest`.
-A push to `main` rebuilds the tags of the newest release, so their contents can
-change after the release.
+The image is published to `ghcr.io/jkruse/elpriser` when a version tag is
+pushed. Tagging `v1.2.3` publishes `1.2.3`, `1.2`, `1` and `latest`. Pushes to
+`main` publish nothing, so dependency updates reach the image with the next
+release.
