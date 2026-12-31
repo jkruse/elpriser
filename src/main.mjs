@@ -11,7 +11,7 @@ import getData from './energidataservice.mjs';
 async function sendUpdate() {
     const date = new Date(Date.now() + 1000 * 60 * 60 * 24);
     const tomorrow = date.toISOString().substring(0, 10);
-    const data = await getData(tomorrow, env.AREA);
+    const data = await getData(env.AREA);
     if (!data) {
         return false;
     }
@@ -27,6 +27,6 @@ async function sendUpdate() {
 }
 
 while (!await sendUpdate()) {
-    console.log('No data, sleeping for 3 minutes...');
-    await setTimeout(180_000);
+    console.log('No data, sleeping for 5 minutes...');
+    await setTimeout(300_000);
 }

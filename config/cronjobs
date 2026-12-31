@@ -1,1 +1,1 @@
-45 12 * * * node /app/main.mjs
+0 13 * * * node /app/main.mjs
