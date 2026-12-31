@@ -76,7 +76,7 @@ The project uses Node.js v22.19.0 (specified in `.node-version`)
 
 **Docker considerations:**
 - Alpine Linux base with required system packages for canvas
-- Installs build dependencies temporarily during npm install
+- Two-stage build: `canvas` is compiled in the first stage, and only runtime libraries are kept in the final image
 - Runs as cron daemon with job at 13:00 daily
 - Timezone set to Europe/Copenhagen (`TZ`, using the tzdata package)
 
