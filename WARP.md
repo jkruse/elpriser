@@ -7,7 +7,7 @@ This file provides guidance to WARP (warp.dev) when working with code in this re
 This is a Telegram bot that provides Danish electricity price charts for two regions (west and east of Storebælt). The bot fetches day-ahead electricity prices from the Danish Energy Data Service API and generates visual charts using Chart.js on a Node.js canvas backend.
 
 **Key Components:**
-- Telegram bot using Telegraf library
+- Telegram bot using the grammY library
 - Data fetching from energidataservice.dk API
 - Chart generation using Chart.js with canvas backend
 - Scheduled execution via cron in Docker container
@@ -19,6 +19,7 @@ This is a Telegram bot that provides Danish electricity price charts for two reg
 - `src/main.mjs` - Entry point with bot logic and scheduling
 - `src/energidataservice.mjs` - API client for Danish Energy Data Service
 - `src/chart.mjs` - Chart rendering with Chart.js and canvas
+- `src/telegram.mjs` - Sends the chart to Telegram with grammY
 
 **Data flow:**
 1. Main script runs daily at 13:00 Danish time via cron
