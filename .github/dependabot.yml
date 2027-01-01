@@ -9,7 +9,7 @@ updates:
     schedule:
       interval: "daily"
     ignore:
-      # Telegraf's photo upload stalls on Node 26
+      # Node major versions are upgraded by hand
       - dependency-name: "node"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
