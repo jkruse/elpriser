@@ -56,7 +56,7 @@ docker run -e BOT_ID=your_bot_token -e CHAT_ID=your_chat_id -e AREA=DK1 elpriser
 ```
 
 **Node.js version:** 
-The project uses Node.js v26.15.1 (specified in `.node-version`)
+The project uses Node.js v24.24.0 (specified in `.node-version`)
 
 ## Key Implementation Details
 
